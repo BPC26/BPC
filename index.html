@@ -1912,7 +1912,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
 <button class="acch" type="button"><span>1) Gardan Hose Pipe · Rate per KG</span><span class="sum" id="h_sum"></span><span class="chev">›</span></button>
 <div class="accb">
 <div class="fr"><span>Purchase Rate</span><span class="st"><button class="stp" data-t="h_pur" data-s="-1">−</button><input id="h_pur" inputmode="decimal"><button class="stp" data-t="h_pur" data-s="1">+</button></span></div>
-<div class="hl"><button class="gt g18" id="hg">GST 18</button><button class="gt gp" id="hgp" type="button">GST +</button><span class="hv g"><small id="h_blab">Basic Rate</small><b id="h_basic">-</b></span></div>
+<div class="hl"><button class="gt g18" id="hg">GST 18</button><button class="gt gp" id="hgp" type="button" style="display:none!important">GST +</button><span class="hv g"><small id="h_blab">Basic Rate</small><b id="h_basic">-</b></span></div>
 <div class="hl"><span class="st"><small>MU %</small><button class="stp" data-t="h_mu" data-s="-1">−</button><input id="h_mu" inputmode="decimal"><button class="stp" data-t="h_mu" data-s="1">+</button></span><span class="hv b"><small>MU Rate</small><b id="h_mur">-</b></span></div>
 <div class="res"><span>Sale Rate =</span><b id="h_sale">-</b></div>
 <div class="fr"><span>List</span><span class="st"><button class="stp" data-t="h_list" data-s="-5">−</button><input id="h_list" inputmode="decimal"><button class="stp" data-t="h_list" data-s="5">+</button></span></div>
@@ -1944,6 +1944,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
 </div></div>
 <script>
 var KEY="balaji_v3",DATA=[],view="home",mode=3,sortOn=true;
+(function(){var st=document.createElement("style");st.textContent='.det .pcalc,.det .stk,.chip[data-m="16"]{display:none!important}';document.head.appendChild(st)})();
 var OPT=[["Net Rate",3],["Sale List",4],["Net Rate 3",6],["Net Rate 3+2",7],["Net Rate 2",8],["Stock",16]];
 // row = [code,name,group,netRate,saleList,discount,netRate3,netRate3+2]
 try{var s0=localStorage.getItem(KEY);if(s0){var p0=JSON.parse(s0);if(p0&&p0.length)DATA=p0}}catch(e){}
@@ -3118,12 +3119,12 @@ var HCG=18,HCP=false;
 function r2(x){return Math.round((x+1e-9)*100)/100}
 function hcCalc(auto){
   var pur=num("h_pur"),mu=num("h_mu"),L=num("h_list");
-  var inc=r2(pur*(1+HCG/100)),basic=HCP?pur:r2(pur/(1+HCG/100)),mur=mu<100?r2(basic/(1-mu/100)):0;
+  HCP=HCG===0;var inc=r2(pur*1.18),basic=HCP?pur:r2(pur/1.18),mur=mu<100?r2(basic/(1-mu/100)):0;
   if(auto){var dsc=L>0?Math.round((1-mur/L)*100):0;$("h_disc").value=Math.max(0,dsc)}
   var d=num("h_disc"),sale=r2(L*(1-d/100));
-  $("hg").className="gt "+(HCG===18?"g18":"g0");$("hg").textContent="GST "+HCG;
-  $("hgp").className="gt gp"+(HCP?" on":"");$("h_blab").textContent=HCP?"Including Rate":"Basic Rate";
-  $("h_basic").textContent="₹ "+f2(HCP?inc:basic);$("h_mur").textContent="₹ "+f2(mur);
+  $("hg").className="gt "+(HCG===18?"g18":"g0r");$("hg").textContent="GST "+HCG;
+  $("hgp").className="gt gp"+(HCP?" on":"");$("h_blab").textContent="Basic Rate";
+  $("h_basic").textContent="₹ "+f2(basic);$("h_mur").textContent="₹ "+f2(mur);
   $("h_sale").textContent="₹ "+f2(sale);$("h_sum").textContent="₹ "+f2(sale);
   var act=sale>0?((sale-basic)/sale*100).toFixed(2):"0.00";
   $("h_fm").textContent=f2(L)+" − "+d+"% = "+f2(sale)+"  |  Actual MU "+act+"%";
@@ -3143,7 +3144,7 @@ $("hc").addEventListener("click",function(e){
     }else nx=cur+sg;
     $(id).value=Math.max(0,Math.round(nx*100)/100);hcCalc(id!=="h_disc")}});
 (function(){var s={p:"144",g:18,m:"15",l:"250",d:null};try{var x=JSON.parse(localStorage.getItem("hc_v1")||"null");if(x)s=x}catch(e){}
-  HCG=s.g===0?0:18;HCP=s.x===1;$("h_pur").value=s.p;$("h_mu").value=s.m;$("h_list").value=s.l;$("h_disc").value=s.d==null?"":s.d;hcCalc(s.d==null)})();
+  HCG=18;$("h_pur").value=s.p;$("h_mu").value=s.m;$("h_list").value=s.l;$("h_disc").value=s.d==null?"":s.d;hcCalc(s.d==null)})();
 const KC=(function(){
 const E=id=>document.getElementById(id);
 const v=id=>parseFloat(E(id).value)||0;
