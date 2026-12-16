@@ -6214,5 +6214,25 @@ if("serviceWorker" in navigator && (location.protocol==="https:"||location.hostn
   window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
 }
 </script>
+<style>
+#hc.csvlock>*{display:none!important}
+#hc.csvlock>#csvlockbox{display:block!important}
+#csvlockbox{display:none;margin:40px 16px;padding:28px 18px;text-align:center;border:1px solid var(--ln);border-radius:16px;background:var(--card);color:var(--tx)}
+</style>
+<script>
+/* Calculator lock: CSV data load hone tak band */
+(function(){
+  var hc=document.getElementById("hc");if(!hc)return;
+  var box=document.createElement("div");box.id="csvlockbox";
+  box.innerHTML='<div style="font-size:48px">\uD83D\uDD12</div><h3>Calculator lock hai</h3><p>Pehle CSV file chuno, tabhi calculator khulega.</p><button type="button" style="padding:12px 20px;border:0;border-radius:12px;background:var(--pri);color:var(--bg);font-size:15px;font-weight:700">CSV file chuno</button>';
+  hc.appendChild(box);
+  box.querySelector("button").onclick=function(){document.getElementById("file").click()};
+  function check(){hc.classList.toggle("csvlock",!(DATA&&DATA.length))}
+  var old=showMeta;
+  showMeta=function(){old.apply(this,arguments);check()};
+  document.getElementById("tHc").addEventListener("click",check);
+  check();
+})();
+</script>
 </body>
 </html>
