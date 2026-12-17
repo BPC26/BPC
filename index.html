@@ -4188,6 +4188,8 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
     S.sup1=1;}
   if(!S.sup2){if(S.supD===undefined||S.supD==="0")S.supD="49";S.sup2=1;}
   if(!S.trim1){const SO=/^(\d+\/10|355\/\d+|400\/\d+|450\/\d+)$/,li=S.items.findIndex(x=>x.n==="315/4");if(li>=0)S.items=S.items.filter((x,ix)=>ix<=li||!SO.test(x.n));S.trim1=1;}
+  /* 17-12-2026 ke disc (screenshot) ek baar lagao */
+  if(!S.d1712){const BD={"25/15":"52","32/15":"52.5","40/15":"51","50/15":"51","40/6":"46","50/6":"46","63/6":"46","75/6":"51.5","90/6":"46","110/6":"51.5","140/6":"51.5","160/6":"51","180/6":"52","200/6":"51","63/4":"50.5","75/4":"52","90/4":"50","110/4":"51.5","140/4":"51.5","160/4":"51","180/4":"53","200/4":"51.5"};S.items.forEach(x=>{if(BD[x.n])x.bd=BD[x.n];});Object.assign(S,{"aD":"43.5","aC":"0","fP":"57","fA":"55.5","fC":"3","bAd":"3","bC":"0","supD":"51","a_sup":"0","c_sup":"0"});S.d1712=1;}
   if(!S.fl||typeof S.fl!=="object")S.fl={};if(S.fo===undefined)S.fo="";
   if(!S.fl["0"])S.fl["0"]=["D","C","S"];if(!S.fl["1"])S.fl["1"]=["A","C","S"];if(!S.fl["2"])S.fl["2"]=["A","C","S"];
   S.fl["0"]=["D","C"];S.fl["1"]=["C"];S.fl["2"]=["A","C"];S.fl.sup=["D","A","C"];
